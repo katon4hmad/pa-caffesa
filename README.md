@@ -16,6 +16,21 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Login and registration
+
+The login and registration pages use the `/api/auth` route handlers. User
+accounts and hashed session records are stored in a local SQLite database at
+`data/caffesa.sqlite` (created automatically on first registration).
+
+Passwords are hashed with bcrypt before storage. Successful registration and
+login issue an HTTP-only, SameSite=Lax session cookie that expires after seven
+days. The public catalog remains accessible without an account. The navbar
+provides a sign-in link for guests and a sign-out button for signed-in users.
+
+The local SQLite file is ignored by Git. A local file database is intended for
+local development and is not persistent on typical serverless deployments;
+configure a managed database before deploying there.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

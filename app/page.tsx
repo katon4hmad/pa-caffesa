@@ -1,69 +1,82 @@
-import Image from "next/image";
+import Link from "next/link";
+import Navbar from "@/componets/navbar";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <Navbar />
+      <section
+        className="flex min-h-[78vh] items-center bg-cover bg-center px-6 py-20 text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(30, 18, 12, 0.88), rgba(30, 18, 12, 0.28)), url('https://images.unsplash.com/photo-1731141028975-3eb6b91cef4c?q=80&w=1600&auto=format&fit=crop')",
+        }}
+      >
+        <div className="mx-auto w-full max-w-7xl">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">
+            Selamat datang di Caffesa
+          </p>
+          <h1 className="max-w-2xl text-5xl font-bold leading-tight md:text-7xl">
+            Temukan tempat terbaik untuk menikmati kopi pilihan dan produk unggulan pilihan kami.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="mt-6 max-w-xl text-lg leading-8 text-stone-200">
+            Kenali produk kopi pilihan Caffesa dan temukan lokasinya. Detail
+            produk pilihan akan diperbarui sesuai dengan produk yang sedang viral atau sedang trending di daerah Anda.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/menu"
+              className="rounded-full bg-amber-500 px-7 py-3 font-semibold text-stone-950 transition hover:bg-amber-400"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Lihat produk
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f7f1e8] px-6 py-20 text-[#2c1a12]">
+        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
+          <div
+            role="img"
+            aria-label="Foto kopi untuk produk Caffesa"
+            className="min-h-80 rounded-3xl bg-cover bg-center shadow-xl"
+            style={{
+              backgroundImage:
+                "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAdQpF3W4Se6jYQLy9D0jRBbNnxVW4yaz8ADE6f8oxDuTY4h2X4dnzqY4&s=10')",
+            }}
+          />
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-amber-800">
+              temukan produk trending
+            </p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Kopi Caffesa</h2>
+            <p className="mt-5 leading-8 text-stone-700">
+              Tempat untuk memperkenalkan nama produk, karakter rasa, dan cerita
+              di balik kopi Anda.
+            </p>
+            <Link
+              href="/menu"
+              className="mt-6 inline-flex font-semibold text-amber-900 underline decoration-amber-500 underline-offset-4"
             >
-              Learning
-            </a>{" "}
-            center.
+              Kunjungi menu produk &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#2c1a12] px-6 py-16 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-amber-300">
+              Kunjungi kami
+            </p>
+            <h2 className="mt-2 text-3xl font-bold">Caffesa by katon</h2>
+          </div>
+          <p className="max-w-md leading-7 text-stone-300">
+           Update sesuai dengan trend untuk halaman utama
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
